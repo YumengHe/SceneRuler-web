@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="SceneRuler reconstructs measurable physical scenes from video and reads quantitative physical answers (size, speed, acceleration, distance) from the reconstructed scene.">
+  <meta name="keywords" content="SceneRuler, physical reasoning, metric scene reconstruction, video, vision-language models, physics-guided fitting, QuantiPhy">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SceneRuler: Measurable Physical Scene Reconstruction from Video</title>
+
+  <link rel="stylesheet" href="./static/css/google-fonts-local.css">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/font-awesome.min.css">
+  <link rel="stylesheet" href="./static/css/academicons.min.css">
+
+  <link rel="icon" type="image/svg+xml" href="./static/images/sceneruler-icon.svg">
+</head>
+
+<body>
+  <!-- ===================== Header ===================== -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <!-- TODO: replace with the final paper title -->
+            <h1 class="title is-1 publication-title publication-title-with-logo">
+              <img src="./static/images/sceneruler-icon.svg" alt="SceneRuler logo" class="publication-logo" />
+              <span>SceneRuler: Measurable Physical Scene Reconstruction from Video</span>
+            </h1>
+
+            <div class="is-size-5 publication-info">
+              <span class="publication-venue-line">Under review</span>
+            </div>
+            <br>
+
+            <!-- Authors -->
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://heyumeng.com/">Yumeng He</a><sup>1</sup>,</span>
+              <span class="author-block">Gezheng Kang<sup>1</sup>,</span>
+              <span class="author-block">Fanlian Zeng<sup>2</sup>,</span>
+              <span class="author-block"><a href="https://yangzzzy.github.io/">Yin Yang</a><sup>3</sup>,</span>
+              <span class="author-block"><a href="https://www.math.ucla.edu/~cffjiang/">Chenfanfu Jiang</a><sup>1</sup></span>
+            </div>
+
+            <!-- Affiliations -->
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>University of California, Los Angeles</span> &nbsp;
+              <span class="author-block"><sup>2</sup>Envora Inc.</span> &nbsp;
+              <span class="author-block"><sup>3</sup>University of Utah</span>
+            </div>
+
+            <!-- Links (disabled until the paper / code are public) -->
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a class="external-link button is-normal is-rounded is-dark is-static-soon" aria-disabled="true">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper (Coming Soon)</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a class="external-link button is-normal is-rounded is-dark is-static-soon" aria-disabled="true">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code (Coming Soon)</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Teaser ===================== -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <img src="./static/images/teaser.jpg" class="interpolation-image teaser-image"
+             alt="SceneRuler reconstructions drawn back onto lab, internet and simulated videos" />
+        <h2 class="subtitle has-text-centered teaser-caption">
+          <strong>SceneRuler</strong> reconstructs a measurable 3D scene from a video and reads physical
+          quantities from it. Each image shows the fitted scene drawn back onto the video frame.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Abstract ===================== -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+          <h2 class="title is-3">📏 Abstract 📏</h2>
+          <!-- TODO: replace with the abstract from the submitted paper -->
+          <div class="content has-text-justified">
+            <p>
+              Answering quantitative questions about a video, such as how fast a ball was thrown or how tall a
+              shelf is, requires metric measurements that current vision-language models do not reliably make.
+              We present SceneRuler, which reconstructs a metric 3D scene from the video, the question, and the
+              known facts given with it, and then reads the answer from the reconstruction. A vision-language
+              model writes the structure of the scene as a short program, with one coarse shape per object, its
+              support relation, and its motion over time. An optimizer fits the numeric parameters by rendering
+              the program from the video's camera and comparing it with the tracked objects in every frame.
+              Object motion is parameterized by physical laws, so gravity provides metric scale in addition to the
+              given facts. Shapes are kept only as detailed as the question needs. If the fitted scene fails its
+              checks, the question is left unresolved. We evaluate SceneRuler on the QuantiPhy benchmark.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Method ===================== -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column">
+          <h2 class="title is-3 has-text-centered">🎯 Method 🎯</h2>
+          <figure class="pipeline-figure">
+            <a href="./static/images/pipeline.png" target="_blank" rel="noopener">
+              <img src="./static/images/pipeline.png" class="interpolation-image"
+                   alt="Every stage of the pipeline on one question: the initial distance between two billiard balls, with the prior ball diameter = 57.2 mm" />
+            </a>
+            <figcaption>
+              Every stage of the pipeline on one question: the initial distance between the black and the purple
+              billiard ball, given that a ball's diameter is 57.2 mm. Click to enlarge.
+            </figcaption>
+          </figure>
+          <div class="content has-text-justified">
+            <p>
+              <strong>🔍 Perception.</strong> Each question is handled on its own. From the video and the question, the model lists the objects
+              that need to be measured, including objects the question does not mention but that help fix the
+              scale. These objects are tracked through the video, and the camera focal length is estimated from
+              a depth model.
+            </p>
+            <p>
+              <strong>🧱 Scene program.</strong> The scene is then written as a program. Every object has a simple shape and a relation to another
+              object (on, in, held by, hangs from, or free). Its motion is split into time segments, and each
+              segment follows one law: static, constant velocity, constant acceleration, ballistic, rolling,
+              pendulum, circular, or driven. Every number in the program is a named parameter that records where
+              its value came from.
+            </p>
+            <p>
+              <strong>🏀 Physics-guided fitting.</strong> We call the fitting step physics-guided fitting. The parameters are optimized so that the
+              rendered scene matches the object masks in each frame. A falling or thrown object follows
+              x(t) = x<sub>0</sub> + v<sub>0</sub>t + ½gt² with g fixed, so its trajectory constrains the
+              metric scale. A model reviews the fitted scene and suggests edits. An edit is kept only if it
+              lowers the measured residuals.
+            </p>
+            <p>
+              <strong>✅ Answer.</strong> The answer is read from the fitted scene. It is used only when the scene passes a set of named
+              checks, for example that the object is tracked, the scale is determined, and the motion is
+              physically plausible. Otherwise the question is marked unresolved, together with the checks that failed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Results ===================== -->
+  <!-- TODO: add qualitative reconstructions and the main results table once the numbers are final -->
+
+  <!-- ===================== BibTeX ===================== -->
+  <section class="section bibtex-section" id="bibtex">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">🦜 BibTeX 🦜</h2>
+      <div class="content">
+        <p>If you find our work helpful, please consider citing:</p>
+      </div>
+      <div class="bibtex-actions">
+        <button class="bibtex-copy" type="button" aria-label="Copy BibTeX citation">Copy BibTeX</button>
+      </div>
+      <pre class="bibtex-code" tabindex="0"><code id="bibtex-content">@misc{he2026sceneruler,
+  title={SceneRuler: Measurable Physical Scene Reconstruction from Video},
+  author={He, Yumeng and Kang, Gezheng and Zeng, Fanlian and Yang, Yin and Jiang, Chenfanfu},
+  year={2026},
+  note={Under review}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="content has-text-centered">
+        <p>
+          This page is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page template,
+          licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+<style>
+  .publication-title-with-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    flex-wrap: wrap;
+  }
+  .publication-logo { height: 1.1em; width: auto; }
+  .publication-venue-line { color: #555; }
+
+  /* Buttons that are not live yet */
+  .is-static-soon { opacity: 0.55; cursor: not-allowed; pointer-events: none; }
+
+  .interpolation-image { max-width: 100%; width: 100%; height: auto; }
+  .teaser-image { border-radius: 8px; }
+  .teaser-caption { margin-top: 1rem; font-size: 1.1rem; }
+  .pipeline-figure { margin: 0 0 1.5rem 0; }
+  .pipeline-figure img { border: 1px solid #e4e4e4; border-radius: 8px; }
+  .pipeline-figure figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: #666; text-align: center; }
+
+  .bibtex-actions { display: flex; justify-content: flex-end; margin-bottom: 0.6rem; }
+  .bibtex-copy {
+    padding: 0.45rem 0.8rem;
+    border: 1px solid #ddd;
+    background: transparent;
+    color: #555;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .bibtex-copy:hover { color: #363636; border-color: #999; }
+  .bibtex-code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.9rem; line-height: 1.6; }
+</style>
+
+<script>
+  // Copy the BibTeX entry to the clipboard and briefly confirm on the button
+  document.querySelector('.bibtex-copy').addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    const bibtexText = document.getElementById('bibtex-content').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(bibtexText);
+      button.textContent = 'Copied!';
+    } catch (_) {
+      button.textContent = 'Copy failed';
+    }
+    setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 1500);
+  });
+</script>
+
+</body>
+</html>
