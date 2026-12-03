@@ -78,11 +78,11 @@
   <section class="hero teaser">
     <div class="container is-max-desktop">
       <div class="hero-body">
-        <img src="./static/images/teaser.jpg" class="interpolation-image teaser-image"
-             alt="SceneRuler reconstructions drawn back onto lab, internet and simulated videos" />
+        <img src="./static/images/teaser.png" class="interpolation-image"
+             alt="SceneRuler reconstructs billiard balls, cars, a pedestrian and a shark as measurable scenes and reads velocities and lengths from them" />
         <h2 class="subtitle has-text-centered teaser-caption">
-          <strong>SceneRuler</strong> reconstructs a measurable 3D scene from a video and reads physical
-          quantities from it. Each image shows the fitted scene drawn back onto the video frame.
+          <strong>SceneRuler</strong> reconstructs a measurable 3D scene from a video and the known facts given with
+          the question, then reads the asked quantity, with its uncertainty, from the reconstruction.
         </h2>
       </div>
     </div>
@@ -121,14 +121,8 @@
         <div class="column">
           <h2 class="title is-3 has-text-centered">🎯 Method 🎯</h2>
           <figure class="pipeline-figure">
-            <a href="./static/images/pipeline.png" target="_blank" rel="noopener">
-              <img src="./static/images/pipeline.png" class="interpolation-image"
-                   alt="Every stage of the pipeline on one question: the initial distance between two billiard balls, with the prior ball diameter = 57.2 mm" />
-            </a>
-            <figcaption>
-              Every stage of the pipeline on one question: the initial distance between the black and the purple
-              billiard ball, given that a ball's diameter is 57.2 mm. Click to enlarge.
-            </figcaption>
+            <img src="./static/images/pipeline.png" class="interpolation-image"
+                 alt="Pipeline: input, observations, scene program, physics-guided fitting, answer" />
           </figure>
           <div class="content has-text-justified">
             <p>
@@ -162,8 +156,25 @@
     </div>
   </section>
 
-  <!-- ===================== Results ===================== -->
-  <!-- TODO: add qualitative reconstructions and the main results table once the numbers are final -->
+  <!-- ===================== In-the-wild comparison ===================== -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">🤖 In-the-wild Comparison 🤖</h2>
+      <div class="content has-text-justified">
+        <p>
+          We compare with
+          <span class="method-name">PhysMind</span> and
+          <span class="method-name">Thinking with Spatial Code</span> on videos captured outside the benchmark,
+          including humanoid and quadruped robots. Each method's reconstruction is drawn back onto the same frame,
+          with its answer below.
+        </p>
+      </div>
+      <img src="./static/images/wild.png" class="interpolation-image"
+           alt="Qualitative comparison with PhysMind and Thinking with Spatial Code on five in-the-wild questions" />
+    </div>
+  </section>
+
+  <!-- TODO: add the main results table once the numbers are final -->
 
   <!-- ===================== BibTeX ===================== -->
   <section class="section bibtex-section" id="bibtex">
@@ -210,11 +221,9 @@
   .is-static-soon { opacity: 0.55; cursor: not-allowed; pointer-events: none; }
 
   .interpolation-image { max-width: 100%; width: 100%; height: auto; }
-  .teaser-image { border-radius: 8px; }
-  .teaser-caption { margin-top: 1rem; font-size: 1.1rem; }
+  .teaser-caption { margin-top: 1.2rem; font-size: 1.1rem; }
   .pipeline-figure { margin: 0 0 1.5rem 0; }
-  .pipeline-figure img { border: 1px solid #e4e4e4; border-radius: 8px; }
-  .pipeline-figure figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: #666; text-align: center; }
+  .method-name { font-weight: 600; }
 
   .bibtex-actions { display: flex; justify-content: flex-end; margin-bottom: 0.6rem; }
   .bibtex-copy {
